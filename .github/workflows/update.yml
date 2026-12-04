@@ -47,14 +47,21 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # GitHub runs scheduled workflows late or not at all when busy, so each run
-  # starts the next one itself: wait 5 minutes, then dispatch this workflow again.
+  # starts the next one itself, 10 minutes after this run started.
   # To stop the refreshes, disable the workflow in the Actions tab.
   next:
     needs: deploy
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - run: sleep 300
+      - name: Wait until 10 minutes after this run started
+        run: |
+          started=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .run_started_at)
+          wait=$(( 600 - ($(date +%s) - $(date -d "$started" +%s)) ))
+          echo "Next refresh in ${wait}s"
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: gh workflow run update.yml --repo "${{ github.repository }}" --ref main
         env:
           GH_TOKEN: ${{ github.token }}
