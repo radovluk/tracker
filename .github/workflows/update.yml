@@ -2,7 +2,7 @@ name: Update tracker
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # about every 10 minutes (GitHub may delay scheduled runs)
+    - cron: "*/30 * * * *"   # backup only: restarts the refresh loop if it ever stops
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,6 +11,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: pages
@@ -44,3 +45,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # GitHub runs scheduled workflows late or not at all when busy, so each run
+  # starts the next one itself: wait 5 minutes, then dispatch this workflow again.
+  # To stop the refreshes, disable the workflow in the Actions tab.
+  next:
+    needs: deploy
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 300
+      - run: gh workflow run update.yml --repo "${{ github.repository }}" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
