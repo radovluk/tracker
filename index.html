@@ -551,6 +551,9 @@ Team B,2026-12-04T08:35:06Z,outgoing,call,Asset price registry v4,"fn 0x7c974cd8
 Team B,2026-12-04T08:35:09Z,outgoing,call,Asset price registry v4,fn 0xbf4d7a0b(…),"Posts a valuation for an asset: amount, bps parameters, hash","0, 64, 15, ""mmf"", 100e18, 8,500, 5,000, 49b37d21…",event 0x84685dab×15,0.0,1172593,2.462e-05,success,inferred from calldata + events,0x51a8515cd9213236a9edacf991f6e86da80c3829a1130f9d54a353289bdefdba
 Team B,2026-12-04T08:35:12Z,outgoing,call,Loan facility (tLOAN) v4,fn 0x7f39de93(…),Opens a loan for a borrower and mints tLOAN,"0x33bb…34f3, 12,000,000e18, 290, 360, 0, 224, ""opening loan"", 1",Transfer×3; event 0x8eae8ec8,0.0,353899,7.43e-06,success,inferred from calldata + events,0x69351a1f45f3a60c528e58b16831539126570ea6337e99475ed481dc92a6b903
 Team B,2026-12-04T08:35:14Z,outgoing,call,Loan facility (tLOAN) v4,fn 0x7f39de93(…),Opens a loan for a borrower and mints tLOAN,"0xd495…e79f, 8,000,000e18, 340, 360, 0, 224, ""opening loan"", 1",Transfer×3; event 0x8eae8ec8,0.0,302587,6.36e-06,success,inferred from calldata + events,0xc835b94919b094868008f328bf94909e8fea7a71b1b72b678d1ae138444ca7e5
+Team B,2026-12-04T09:08:14Z,outgoing,deploy,Tokenised Swiss Franc (pitch) (tCHF),deploy contract,constructor,Tokenised Swiss Franc (pitch) (tCHF),,0.0,681905,1.434e-05,success,deployment,0xa893dd11df205b9fdb95f8083afe07be2ee9d62740e4bdb302e87949a39b36dc
+Team B,2026-12-04T09:08:16Z,outgoing,deploy,Brunner Reserves Fund (RSV),deploy contract,constructor,Brunner Reserves Fund (RSV),,0.0,681797,1.432e-05,success,deployment,0xc9c3fd16552a0e182f079c3317bf8ef7e0d5f32eb53a1e86b3f53ca6dd9b92e3
+Team B,2026-12-04T09:08:19Z,outgoing,deploy,Building Deed (DEED) v5,deploy contract,constructor,Building Deed (DEED) v5,,0.0,761074,1.601e-05,success,deployment,0x94b4e798fa9080f84126175c3e8bb9d48f3aba3505f96d150667d49d6e72576e
 </script>
 <script type="text/csv" data-id="contracts">
 team,address,name,group,role,description,standard,deployed,bytecode_bytes,functions_found,functions_decoded,calls_from_team,events_emitted,function_list,event_list,total_supply
@@ -607,6 +610,9 @@ Team B,0x5c1bd4f9a1f8d6ec54c5672e733b374988eecfb2,World Equity Fund (WEQ) v4,Wor
 Team B,0xd3b372f8ee8354ea07a741094de9f932b8cacee9,Helios Grid AG shares (HEL) v4,Helios Grid AG shares (HEL),Equity token,"Tokenised company shares, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",ERC-20,2026-12-04T08:32:15Z,2632,14,14,3,6,"admin, allowance, approve, balanceOf, decimals, isOperator, mintBatch, name, operatorTransfer, setOperator, symbol, totalSupply, transfer, transferFrom","Approval, OperatorSet, Transfer","465,000.00"
 Team B,0x7943fe151b763573c3ad579126206b4310ffa85c,Nordic Silicon ASA shares (NSC) v4,Nordic Silicon ASA shares (NSC),Equity token,"Tokenised company shares, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",ERC-20,2026-12-04T08:32:18Z,2632,14,14,3,4,"admin, allowance, approve, balanceOf, decimals, isOperator, mintBatch, name, operatorTransfer, setOperator, symbol, totalSupply, transfer, transferFrom","Approval, OperatorSet, Transfer","660,000.00"
 Team B,0xbaa1929c919ed9da4da158b0cac79fcad48fb55e,Seedling Robotics shares (private) (SDB) v4,Seedling Robotics shares (private) (SDB),Equity token,"Tokenised company shares, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",ERC-20,2026-12-04T08:32:21Z,2632,14,14,3,5,"admin, allowance, approve, balanceOf, decimals, isOperator, mintBatch, name, operatorTransfer, setOperator, symbol, totalSupply, transfer, transferFrom","Approval, OperatorSet, Transfer","1,080,000.00"
+Team B,0x6327807f356e526f7bc06ae096b7f824d3779b2b,Tokenised Swiss Franc (pitch) (tCHF),Tokenised Swiss Franc (pitch) (tCHF),Cash token,"Tokenised cash, used as the payment leg of trades and loans. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",ERC-20,2026-12-04T09:08:14Z,2632,14,14,0,4,"admin, allowance, approve, balanceOf, decimals, isOperator, mintBatch, name, operatorTransfer, setOperator, symbol, totalSupply, transfer, transferFrom","Approval, OperatorSet, Transfer","2,000,600,000.00"
+Team B,0x79dd4acc4a28ccfeaa43fdf188b9481a3f900b3e,Brunner Reserves Fund (RSV),Brunner Reserves Fund (RSV),Fund token,"Tokenised fund units, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",ERC-20,2026-12-04T09:08:16Z,2632,14,14,0,2,"admin, allowance, approve, balanceOf, decimals, isOperator, mintBatch, name, operatorTransfer, setOperator, symbol, totalSupply, transfer, transferFrom","Approval, OperatorSet, Transfer","100,000.00"
+Team B,0xd3c3e029408aff6f672a1540baadb20a352c3f21,Building Deed (DEED) v5,Building Deed (DEED),NFT,"NFT (Building Deed (DEED)) the admin mints; approved operator contracts can move it, so it can be pledged as collateral.",ERC-721,2026-12-04T09:08:19Z,3276,17,17,0,2,"admin, approve, balanceOf, getApproved, isApprovedForAll, isOperator, mint, name, operatorTransfer, ownerOf, safeTransferFrom, setApprovalForAll, setOperator, supportsInterface, symbol, transferFrom","Approval, ApprovalForAll, Transfer",
 </script>
 <script type="text/csv" data-id="events">
 team,time,contract,event,decoded,details,hash
@@ -3542,6 +3548,14 @@ Team B,2026-12-04T08:35:14Z,Tokenised Swiss Franc (tCHF) v4,Transfer,yes,"0xca48
 Team B,2026-12-04T08:35:14Z,Building Deed (DEED) v4,Transfer,yes,"0xd495…e79f, Loan facility (tLOAN) v4, 4",0xc835b94919b094868008f328bf94909e8fea7a71b1b72b678d1ae138444ca7e5
 Team B,2026-12-04T08:35:14Z,Loan facility (tLOAN) v4,Transfer,yes,"0x0 (mint/burn), 0xd495…e79f, 8,000,000e18",0xc835b94919b094868008f328bf94909e8fea7a71b1b72b678d1ae138444ca7e5
 Team B,2026-12-04T08:35:14Z,Loan facility (tLOAN) v4,event 0x8eae8ec8,no,,0xc835b94919b094868008f328bf94909e8fea7a71b1b72b678d1ae138444ca7e5
+Team B,2026-12-04T09:08:26Z,Tokenised Swiss Franc (pitch) (tCHF),OperatorSet,yes,"0x2f66…6649, True",0xea056e0c727643791b2cdfe0a450ac15e2569eb249575cd1715d081ce0ff5724
+Team B,2026-12-04T09:08:29Z,Brunner Reserves Fund (RSV),OperatorSet,yes,"0x2f66…6649, True",0x910df95145bfca746c4221557fc63baabd7fe9223bd90adc0052a3fdff0d8639
+Team B,2026-12-04T09:08:34Z,Tokenised Swiss Franc (pitch) (tCHF),Transfer,yes,"0x0 (mint/burn), 0x2db8…a067, 1,000,000,000e18",0x3df2960707d194a6d1bd6fcc14c36ce016885df5a44f1630b06e4ba38a96f6df
+Team B,2026-12-04T09:08:34Z,Tokenised Swiss Franc (pitch) (tCHF),Transfer,yes,"0x0 (mint/burn), 0x1daf…15c7, 6e+05e18",0x3df2960707d194a6d1bd6fcc14c36ce016885df5a44f1630b06e4ba38a96f6df
+Team B,2026-12-04T09:08:34Z,Tokenised Swiss Franc (pitch) (tCHF),Transfer,yes,"0x0 (mint/burn), 0x29d4…9115, 1,000,000,000e18",0x3df2960707d194a6d1bd6fcc14c36ce016885df5a44f1630b06e4ba38a96f6df
+Team B,2026-12-04T09:08:36Z,Brunner Reserves Fund (RSV),Transfer,yes,"0x0 (mint/burn), 0x1daf…15c7, 1e+05e18",0x57af1c141eb4546122cc476280fd463416e705dda72ac4a9800cbdf403d7e410
+Team B,2026-12-04T09:08:39Z,Building Deed (DEED) v5,Transfer,yes,"0x0 (mint/burn), 0x1daf…15c7, 1",0x878dbeea433bb503b60bbe0dfe9a7a70fa824f441d42154fc60ab25e6f08e3ab
+Team B,2026-12-04T09:08:41Z,Building Deed (DEED) v5,Transfer,yes,"0x0 (mint/burn), 0x1daf…15c7, 2",0x91faac6de000f08442cfbbcbbd0c163789fd00f7319d4b9be83fee366fec0488
 </script>
 <script type="text/csv" data-id="token_transfers">
 team,time,standard,token,from,to,amount,token_id,hash
@@ -3685,8 +3699,8 @@ Team B,Team B wallet,World Equity Fund (WEQ),calls,12,"setOperator ×8, mintBatc
 Team B,Team B wallet,Helios Grid AG shares (HEL),calls,12,"setOperator ×8, mintBatch ×4"
 Team B,Team B wallet,Nordic Silicon ASA shares (NSC),calls,12,"setOperator ×8, mintBatch ×4"
 Team B,Team B wallet,Seedling Robotics shares (private) (SDB),calls,12,"setOperator ×8, mintBatch ×4"
+Team B,Team B wallet,Building Deed (DEED),deploys,5,deploy ×5
 Team B,Team B wallet,Tokenised Swiss Franc (tCHF),deploys,4,deploy ×4
-Team B,Team B wallet,Building Deed (DEED),deploys,4,deploy ×4
 Team B,Team B wallet,Asset price registry,deploys,4,deploy ×4
 Team B,Team B wallet,Loan facility (tLOAN),deploys,4,deploy ×4
 Team B,Team B wallet,Settlement engine,deploys,4,deploy ×4
@@ -3696,6 +3710,8 @@ Team B,Team B wallet,World Equity Fund (WEQ),deploys,4,deploy ×4
 Team B,Team B wallet,Helios Grid AG shares (HEL),deploys,4,deploy ×4
 Team B,Team B wallet,Nordic Silicon ASA shares (NSC),deploys,4,deploy ×4
 Team B,Team B wallet,Seedling Robotics shares (private) (SDB),deploys,4,deploy ×4
+Team B,Team B wallet,Tokenised Swiss Franc (pitch) (tCHF),deploys,1,deploy ×1
+Team B,Team B wallet,Brunner Reserves Fund (RSV),deploys,1,deploy ×1
 Team B,Settlement engine,Tokenised Swiss Franc (tCHF),triggers,63,Transfer ×927
 Team B,Loan facility (tLOAN),Tokenised Swiss Franc (tCHF),triggers,10,Transfer ×10
 Team B,Loan facility (tLOAN),Building Deed (DEED),triggers,6,Transfer ×6
@@ -3715,7 +3731,7 @@ Team B,Tokenised Swiss Franc (tCHF),Cash token,"Tokenised cash, used as the paym
 Team B,Settlement engine,Settlement,"Settles batches of transfers across the team's tokens in one transaction (delivery-versus-payment), using operator rights granted on each token.",4,1009,0xbac9178c001ac11e0777304b0a0965578baff209
 Team B,Seedling Robotics shares (private) (SDB),Equity token,"Tokenised company shares, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",4,20,0xbaa1929c919ed9da4da158b0cac79fcad48fb55e
 Team B,World Equity Fund (WEQ),Fund token,"Tokenised fund units, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",4,28,0x5c1bd4f9a1f8d6ec54c5672e733b374988eecfb2
-Team B,Building Deed (DEED),NFT,"NFT (Building Deed (DEED)) the admin mints; approved operator contracts can move it, so it can be pledged as collateral.",4,43,0x54d75f16e46f79fe45ecf4bccde1ecd966f49ab1
+Team B,Building Deed (DEED),NFT,"NFT (Building Deed (DEED)) the admin mints; approved operator contracts can move it, so it can be pledged as collateral.",5,45,0xd3c3e029408aff6f672a1540baadb20a352c3f21
 Team A,Agent reputation registry (proxy),Proxy,"Upgradeable proxy: users call this address, and it forwards every call to the Agent reputation registry implementation.",1,4,0x26aacbf30b29b34a6640a9c4941218fe7cfd255b
 Team A,Agent identity registry,AI-agent identity,"Upgradeable NFT registry that gives each AI agent an on-chain identity, metadata and a linked wallet (ERC-8004-style identity registry).",1,1,0x30a70d407998a10a5435f061baf31440a95e4e0a
 Team B,Helios Grid AG shares (HEL),Equity token,"Tokenised company shares, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",4,27,0xd3b372f8ee8354ea07a741094de9f932b8cacee9
@@ -3723,8 +3739,10 @@ Team B,Asset price registry,Oracle / registry,"Admin registers each asset (symbo
 Team B,Nordic Silicon ASA shares (NSC),Equity token,"Tokenised company shares, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",4,22,0x7943fe151b763573c3ad579126206b4310ffa85c
 Team B,Loan facility (tLOAN),Lending core,"Opens loans against pledged collateral (fund units, shares, building deeds) valued by the price registry, mints tLOAN as the liability, and closes loans on repayment.",4,35,0xb0b23030b9e5ae24bb2e458a828a8982f665f518
 Team A,AlpineFlow Demo Deposit (DEMO),Cash token,ERC-20 deposit token the team mints to fund the demo: the money that flows through loans and repayments.,1,185,0x62cf68e941f221652f244aadbe9e6dd8c0a44a8c
+Team B,Tokenised Swiss Franc (pitch) (tCHF),Cash token,"Tokenised cash, used as the payment leg of trades and loans. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",1,4,0x6327807f356e526f7bc06ae096b7f824d3779b2b
 Team B,Global Investment Grade Bond Fund (BND),Fund token,"Tokenised fund units, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",4,28,0x94db0dbe1faeccb2a673a6564b71d0e0bf924029
 Team A,Trade-finance loan book,Lending core,"The heart of the app. Borrowers request financing (for shipments), investors subscribe and receive ERC-1155 loan positions, the bank role disburses funds, borrowers repay, investors claim coupons. Also handles cancellation, refunds, defaults and recovery.",1,231,0x6eb7ef1303f4753ce9e5619b5c80374a0f1a3342
+Team B,Brunner Reserves Fund (RSV),Fund token,"Tokenised fund units, held by investors and usable as loan collateral. The admin mints in batches; approved operator contracts (settlement, lending) can move balances.",1,2,0x79dd4acc4a28ccfeaa43fdf188b9481a3f900b3e
 Team A,Agent identity registry (proxy),Proxy,"Upgradeable proxy: users call this address, and it forwards every call to the Agent identity registry implementation.",1,8,0xa164607c4a83c871a6507784f02d08c5c5120391
 Team A,Agent mandate,AI-agent permissions,"Defines what an AI agent may do for the bank: mode, spending cap, expiry, and which evaluators may approve it.",1,2,0xacf732ed130b988e1627f8299290b65412bf7aaa
 Team A,Agent reputation registry,AI-agent reputation,Clients leave feedback scores for registered agents and agents can respond (ERC-8004-style reputation registry).,1,1,0xd1bc42657ece129b8628bc9ee351f365bdd3292d
@@ -3753,7 +3771,7 @@ window.dash = (function () {
 <div class="hk" id="top">
   <header id="header">
     <h1>Hackathon on-chain tracker: Team A vs Team B</h1>
-    <p class="hk-sub">Arbitrum Sepolia (chain 421614) · Team A <code>0x32A95eA58dd59912b0a6B1a55e0b5954f63108ED</code> · Team B <code>0x8eBE0e6a50D0097E8940d2c60bDbb94FA6B348d1</code> · Data updated <b>4 Dec 2026, 08:54</b> UTC, refreshed about every 10 minutes</p>
+    <p class="hk-sub">Arbitrum Sepolia (chain 421614) · Team A <code>0x32A95eA58dd59912b0a6B1a55e0b5954f63108ED</code> · Team B <code>0x8eBE0e6a50D0097E8940d2c60bDbb94FA6B348d1</code> · Data updated <b>4 Dec 2026, 09:11</b> UTC, refreshed about every 10 minutes</p>
     <p class="hk-take" id="takeaway">Team A sent <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="tx_sent" data-where="team=Team A">—</b> transactions and deployed <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="deploys" data-where="team=Team A">—</b> contracts; Team B sent <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="tx_sent" data-where="team=Team B">—</b> and deployed <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="deploys" data-where="team=Team B">—</b>. Their contracts emitted <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="events" data-where="team=Team A">—</b> and <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="events" data-where="team=Team B">—</b> events respectively.</p>
   </header>
 
@@ -3873,7 +3891,7 @@ window.dash = (function () {
 
   <details id="method">
     <summary>How the data was collected and decoded</summary>
-    <p>Transactions, internal transactions and token transfers come from the Etherscan v2 API for Arbitrum Sepolia. Event logs were read for every contract the wallets touched, and a scheduled GitHub Actions job fetches and decodes everything again about every 10 minutes. This copy was built at 4 Dec 2026, 08:54 UTC. The page reloads itself every 5 minutes.</p>
+    <p>Transactions, internal transactions and token transfers come from the Etherscan v2 API for Arbitrum Sepolia. Event logs were read for every contract the wallets touched, and a scheduled GitHub Actions job fetches and decodes everything again about every 10 minutes. This copy was built at 4 Dec 2026, 09:11 UTC. The page reloads itself every 5 minutes.</p>
     <p>None of the contracts is source-verified, so decoding works three ways. Calls whose 4-byte selector matches a public signature (openchain.xyz) are decoded fully. Each contract's function list is recovered from its bytecode dispatcher and matched the same way. Custom functions with no public signature are labelled by selector, with their arguments read heuristically (addresses, amounts in 18 decimals, timestamps, text) and a purpose inferred from the calldata and the events they emit. Those inferences are shown in amber.</p>
     <p>Team B redeployed most of its contracts once, so names carry v1 and v2 in order of deployment.</p>
   </details>
