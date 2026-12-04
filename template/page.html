@@ -1,0 +1,513 @@
+<style>
+.hk { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.hk h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.hk h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.hk .hk-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; overflow-wrap: anywhere; }
+.hk .hk-take { font-size: var(--cds-font-size-body); margin: var(--cds-gap-sm) 0 0; max-width: 70ch; }
+.hk code { font-size: 0.92em; }
+.hk .hk-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); }
+.hk .hk-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.hk .hk-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-lg); }
+.hk .hk-chart { position: relative; min-height: 240px; }
+.hk .hk-chart svg { display: block; width: 100%; }
+.hk .hk-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.hk .hk-chart .hk-val { fill: var(--color-fg); }
+.hk .hk-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.hk .hk-legend { display: flex; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); }
+.hk .hk-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.hk .hk-sw-a { background: var(--hk-a); } .hk .hk-sw-b { background: var(--hk-b); }
+.hk .hk-score { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hk .hk-score th, .hk .hk-score td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); text-align: right; }
+.hk .hk-score th:first-child, .hk .hk-score td:first-child { text-align: left; }
+.hk .hk-score thead th { font-weight: var(--cds-font-weight-medium); }
+.hk .hk-score td.hk-big { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); }
+.hk .hk-scroll { overflow-x: auto; }
+.hk table.hk-t { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.hk table.hk-t th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.hk table.hk-t td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.hk table.hk-t td.hk-n { text-align: right; white-space: nowrap; }
+.hk table.hk-t td.hk-args { max-width: 340px; overflow-wrap: anywhere; color: var(--color-fg-muted); }
+.hk .hk-pill { display: inline-block; padding: 0 6px; border-radius: 999px; border: 1px solid var(--color-border-line); font-size: 0.85em; white-space: nowrap; }
+.hk .hk-pill-a { border-color: var(--hk-a); } .hk .hk-pill-b { border-color: var(--hk-b); }
+.hk .hk-inf { color: var(--color-warn); }
+.hk .hk-ctl { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin-bottom: var(--cds-gap-sm); }
+.hk .hk-ctl input { font: inherit; padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); min-width: 200px; flex: 1; max-width: 360px; }
+.hk .hk-count { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.hk details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hk details p { margin: var(--cds-gap-xs) 0; max-width: 80ch; }
+.hk .hk-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+.hk a { color: inherit; }
+
+.hk .hk-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.hk .hk-maplegend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); align-items: center; }
+.hk .hk-maplegend svg { vertical-align: middle; margin-right: 6px; }
+.hk .hk-faded-box { display: inline-block; width: 16px; height: 10px; border: 1px dashed var(--color-fg-muted); border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.hk .hk-teamtabs { display: flex; gap: var(--cds-gap-xs); margin-bottom: var(--cds-gap-sm); }
+.hk .hk-tab { font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+.hk .hk-tab[aria-selected="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.hk .hk-map { position: relative; min-height: 320px; }
+.hk .hk-map svg { display: block; width: 100%; overflow: visible; }
+.hk .hk-map text { font-size: 12px; fill: var(--color-fg); }
+.hk .hk-map text.hk-sub2 { font-size: 11px; fill: var(--color-fg-muted); }
+.hk .hk-map .hk-node rect { stroke-width: 1.5px; cursor: pointer; }
+.hk .hk-map .hk-node.hk-dim, .hk .hk-map path.hk-dim { opacity: 0.18; }
+.hk .hk-map .hk-node.hk-sel rect { stroke-width: 3px; }
+.hk-e-calls { stroke: var(--color-fg-muted); stroke-width: 2; fill: none; }
+.hk-e-triggers { stroke: var(--color-fg-muted); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.hk-e-delegates { stroke: var(--color-fg-muted); stroke-width: 2; stroke-dasharray: 1.5 3.5; fill: none; }
+.hk .hk-detail { margin-top: var(--cds-gap-md); padding: var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); font-size: var(--cds-font-size-caption); min-height: 64px; }
+.hk .hk-detail h4 { margin: 0 0 4px; font-size: var(--cds-font-size-body); }
+.hk .hk-detail p { margin: 4px 0; max-width: 90ch; }
+.hk .hk-detail ul { margin: 4px 0 0; padding-left: 18px; }
+.hk .hk-role { display: grid; gap: 2px; padding: var(--cds-pad-sm) 0; border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
+.hk .hk-role b { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.hk .hk-tag { color: var(--color-fg-muted); }
+</style>
+
+<div class="hk" id="top">
+  <header id="header">
+    <h1>Hackathon on-chain tracker: Team A vs Team B</h1>
+    <p class="hk-sub">Arbitrum Sepolia (chain 421614) · Team A <code>0x32A95eA58dd59912b0a6B1a55e0b5954f63108ED</code> · Team B <code>0x8eBE0e6a50D0097E8940d2c60bDbb94FA6B348d1</code> · Data updated <b>{{UPDATED}}</b> UTC, refreshed about every 10 minutes</p>
+    <p class="hk-take" id="takeaway">Team A sent <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="tx_sent" data-where="team=Team A">—</b> transactions and deployed <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="deploys" data-where="team=Team A">—</b> contracts; Team B sent <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="tx_sent" data-where="team=Team B">—</b> and deployed <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="deploys" data-where="team=Team B">—</b>. Their contracts emitted <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="events" data-where="team=Team A">—</b> and <b data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="events" data-where="team=Team B">—</b> events respectively.</p>
+  </header>
+
+  <section class="hk-card" id="scoreboard">
+    <h2>Scoreboard</h2>
+    <p class="hk-note">Everything each wallet did on-chain, from its first funding to the snapshot.</p>
+    <div class="hk-scroll">
+    <table class="hk-score">
+      <thead><tr><th>Metric</th><th><span class="hk-sw hk-sw-a"></span>Team A</th><th><span class="hk-sw hk-sw-b"></span>Team B</th></tr></thead>
+      <tbody>
+        <tr><td>Transactions sent</td><td class="hk-big"><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="tx_sent" data-where="team=Team A">—</span></td><td class="hk-big"><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="tx_sent" data-where="team=Team B">—</span></td></tr>
+        <tr><td>Contracts deployed</td><td class="hk-big"><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="deploys" data-where="team=Team A">—</span></td><td class="hk-big"><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="deploys" data-where="team=Team B">—</span></td></tr>
+        <tr><td>Contract calls</td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="calls" data-where="team=Team A">—</span></td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="calls" data-where="team=Team B">—</span></td></tr>
+        <tr><td>Distinct functions called</td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="distinct_functions" data-where="team=Team A">—</span></td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="distinct_functions" data-where="team=Team B">—</span></td></tr>
+        <tr><td>Events emitted by their contracts</td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="events" data-where="team=Team A">—</span></td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="events" data-where="team=Team B">—</span></td></tr>
+        <tr><td>Token transfers touching the wallet</td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="token_transfers" data-where="team=Team A">—</span></td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="token_transfers" data-where="team=Team B">—</span></td></tr>
+        <tr><td>Failed transactions</td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="failed" data-where="team=Team A">—</span></td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="failed" data-where="team=Team B">—</span></td></tr>
+        <tr><td>Gas fees paid (ETH)</td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="fees_eth" data-where="team=Team A">—</span></td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="fees_eth" data-where="team=Team B">—</span></td></tr>
+        <tr><td>Calls decoded from a known signature</td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="decoded_pct" data-where="team=Team A">—</span></td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="decoded_pct" data-where="team=Team B">—</span></td></tr>
+        <tr><td>First outgoing tx (UTC)</td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="first_tx" data-where="team=Team A">—</span></td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="first_tx" data-where="team=Team B">—</span></td></tr>
+        <tr><td>Last outgoing tx (UTC)</td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="last_tx" data-where="team=Team A">—</span></td><td><span data-draw="kpi" class="dash-skeleton" data-source="team_summary" data-field="last_tx" data-where="team=Team B">—</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+
+  <section class="hk-card" id="callmap-card">
+    <h2>How each team's contracts fit together</h2>
+    <p class="hk-note">Read left to right: the team wallet, the contracts it calls, and the contracts those calls set in motion (found from the events each transaction emitted). Redeployed versions are merged into one box. Click or hover a box to see what the contract most likely does.</p>
+    <div class="hk-maplegend">
+      <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" class="hk-e-calls"/></svg>wallet calls</span>
+      <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" class="hk-e-triggers"/></svg>contract moves tokens in / calls</span>
+      <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" class="hk-e-delegates"/></svg>proxy forwards to</span>
+      <span><span class="hk-faded-box"></span>deployed, not called yet</span>
+    </div>
+    <div class="hk-teamtabs" role="tablist">
+      <button type="button" class="hk-tab" data-team="Team A" aria-selected="true">Team A</button>
+      <button type="button" class="hk-tab" data-team="Team B" aria-selected="false">Team B</button>
+    </div>
+    <div class="hk-map" id="callmap" data-draw="callmap" data-source="links nodes"></div>
+  </section>
+
+  <section class="hk-card" id="roles-card">
+    <h2>What each contract most likely does</h2>
+    <p class="hk-note">None of the contracts is verified, so these descriptions are inferred from the functions recovered from each contract's bytecode, its name and symbol, and how the team used it.</p>
+    <div class="hk-grid2">
+      <div><h3 class="hk-h3"><span class="hk-sw hk-sw-a"></span>Team A</h3><div data-draw="roles" data-team="Team A"></div></div>
+      <div><h3 class="hk-h3"><span class="hk-sw hk-sw-b"></span>Team B</h3><div data-draw="roles" data-team="Team B"></div></div>
+    </div>
+  </section>
+
+  <section class="hk-card" id="timeline-card">
+    <h2>Activity over time</h2>
+    <p class="hk-note">Cumulative transactions sent by each wallet. Hover for the time and count.</p>
+    <div class="hk-legend"><span><span class="hk-sw hk-sw-a"></span>Team A</span><span><span class="hk-sw hk-sw-b"></span>Team B</span></div>
+    <div class="hk-chart" id="timeline" data-draw="timeline" data-source="transactions"></div>
+  </section>
+
+  <div class="hk-grid2">
+    <section class="hk-card" id="functions-a-card">
+      <h2>Team A: functions called</h2>
+      <p class="hk-note">Outgoing transactions by function. Amber names were inferred from calldata and emitted events (the contracts are unverified).</p>
+      <div class="hk-chart" id="functions-a" data-draw="functions" data-team="Team A" data-source="transactions"></div>
+    </section>
+    <section class="hk-card" id="functions-b-card">
+      <h2>Team B: functions called</h2>
+      <p class="hk-note">Outgoing transactions by function. Amber names were inferred from calldata and emitted events (the contracts are unverified).</p>
+      <div class="hk-chart" id="functions-b" data-draw="functions" data-team="Team B" data-source="transactions"></div>
+    </section>
+  </div>
+
+  <section class="hk-card" id="contracts-card">
+    <h2>Contracts each team deployed</h2>
+    <p class="hk-note">No contract is verified on Arbiscan or Sourcify. Each interface was rebuilt from its bytecode: the function selectors were extracted and matched against public signature databases. "Fns decoded" counts the selectors that matched a known name; hover it for the list.</p>
+    <div class="hk-scroll">
+      <table class="hk-t" data-source="contracts" data-row-key="address">
+        <thead><tr><th data-field="team">Team</th><th data-field="name">Contract</th><th data-field="standard">Type</th><th data-field="role">What it is</th><th data-field="functions_decoded">Fns decoded</th><th data-field="functions_found">Fns found</th><th data-field="calls_from_team">Calls</th><th data-field="events_emitted">Events</th><th data-field="total_supply">Supply</th><th data-field="address">Address</th></tr></thead>
+        <tbody data-draw="contracts"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="hk-grid2">
+    <section class="hk-card" id="events-a-card">
+      <h2>Team A: events emitted</h2>
+      <p class="hk-note">Logs emitted by Team A's contracts, top 12. "event 0x…" is a custom event with no public signature.</p>
+      <div class="hk-chart" id="events-a" data-draw="events" data-team="Team A" data-source="events"></div>
+    </section>
+    <section class="hk-card" id="events-b-card">
+      <h2>Team B: events emitted</h2>
+      <p class="hk-note">Logs emitted by Team B's contracts, top 12. "event 0x…" is a custom event with no public signature.</p>
+      <div class="hk-chart" id="events-b" data-draw="events" data-team="Team B" data-source="events"></div>
+    </section>
+  </div>
+
+  <section class="hk-card" id="tokens-card">
+    <h2>Token transfers touching the wallets</h2>
+    <p class="hk-note">ERC-20, ERC-721 and ERC-1155 transfers where a team wallet was the sender or receiver. Team B moved its tokens through its own contracts (operator transfers and batch settlement), so none touch its wallet directly: see its events above.</p>
+    <div class="hk-chart" id="tokens" data-draw="tokens" data-source="token_transfers"></div>
+  </section>
+
+  <section class="hk-card" id="feed">
+    <h2>Decoded transaction feed</h2>
+    <div class="hk-ctl">
+      <select class="dash-select" id="feed-team" aria-label="Team"><option value="">Both teams</option><option value="Team A">Team A</option><option value="Team B">Team B</option></select>
+      <input id="feed-q" type="search" placeholder="Search function, contract, argument or hash" aria-label="Search transactions">
+      <span class="hk-count" data-draw="feedcount"></span>
+    </div>
+    <div class="hk-scroll">
+      <table class="hk-t" data-source="transactions" data-row-key="hash">
+        <thead><tr><th data-field="time">Time (UTC)</th><th data-field="team">Team</th><th data-field="function">Function</th><th data-field="target">Contract / counterparty</th><th data-field="arguments">Decoded arguments</th><th data-field="events">Events emitted</th><th>Fee (ETH)</th><th data-field="hash">Tx</th></tr></thead>
+        <tbody data-draw="feed"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How the data was collected and decoded</summary>
+    <p>Transactions, internal transactions and token transfers come from the Etherscan v2 API for Arbitrum Sepolia. Event logs were read for every contract the wallets touched, and a scheduled GitHub Actions job fetches and decodes everything again about every 10 minutes. This copy was built at {{UPDATED}} UTC. The page reloads itself every 5 minutes.</p>
+    <p>None of the contracts is source-verified, so decoding works three ways. Calls whose 4-byte selector matches a public signature (openchain.xyz) are decoded fully. Each contract's function list is recovered from its bytecode dispatcher and matched the same way. Custom functions with no public signature are labelled by selector, with their arguments read heuristically (addresses, amounts in 18 decimals, timestamps, text) and a purpose inferred from the calldata and the events they emit. Those inferences are shown in amber.</p>
+    <p>Team B redeployed most of its contracts once, so names carry v1 and v2 in order of deployment.</p>
+  </details>
+</div>
+
+<script>
+window.HK = (function () {
+  const num = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
+  const css = getComputedStyle(document.documentElement);
+  const teamColor = (t) => (t === 'Team A' ? dash.colors[0] : dash.colors[1]);
+  const fmtTime = d3.utcFormat('%-d %b %H:%M');
+  function tip(el) {
+    let t = el.querySelector('.hk-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'hk-tip'; t.hidden = true; el.appendChild(t); }
+    return {
+      show(html, x, y) { t.replaceChildren(...html); t.hidden = false; const w = el.clientWidth; const tw = t.offsetWidth; t.style.left = Math.max(0, Math.min(w - tw, x + 12)) + 'px'; t.style.top = Math.max(0, y - 34) + 'px'; },
+      hide() { t.hidden = true; },
+    };
+  }
+  function line(...parts) { const d = document.createElement('div'); parts.forEach((p) => { if (typeof p === 'string') d.append(p); else d.append(p); }); return d; }
+  function bold(s) { const b = document.createElement('b'); b.textContent = s; return b; }
+  function status(el, s, what) {
+    if (s.status === 'ok') return true;
+    el.replaceChildren();
+    if (s.status === 'error') { const p = document.createElement('p'); p.className = 'hk-err'; p.textContent = 'Could not load ' + what + '.'; el.appendChild(p); }
+    else el.textContent = '—';
+    return false;
+  }
+  return { num, teamColor, fmtTime, tip, line, bold, status };
+})();
+document.querySelectorAll('.hk').forEach((r) => { r.style.setProperty('--hk-a', dash.colors[0]); r.style.setProperty('--hk-b', dash.colors[1]); });
+</script>
+
+<script>
+dash.calc('team_summary', {
+  title: 'Per-team totals',
+  description: 'Counts, fees and dates per team, worked out from the transaction, contract, event and token-transfer files.',
+  inputs: ['transactions', 'contracts', 'events', 'token_transfers'],
+  fn: (transactions, contracts, events, token_transfers) => ['Team A', 'Team B'].map((team) => {
+    const out = transactions.filter((t) => t.team === team && t.direction === 'outgoing');
+    const calls = out.filter((t) => t.kind === 'call');
+    const decoded = calls.filter((t) => t.decoding === 'signature match').length;
+    const fees = out.reduce((s, t) => s + (+t.fee_eth || 0), 0);
+    const times = out.map((t) => t.time).sort();
+    const short = (s) => (s ? s.slice(0, 16).replace('T', ' ') : '');
+    return {
+      team,
+      tx_sent: out.length,
+      deploys: out.filter((t) => t.kind === 'deploy').length,
+      calls: calls.length,
+      distinct_functions: new Set(calls.map((t) => t.function)).size,
+      events: events.filter((e) => e.team === team).length,
+      token_transfers: token_transfers.filter((e) => e.team === team).length,
+      failed: out.filter((t) => t.status === 'failed').length,
+      fees_eth: +fees.toFixed(6),
+      decoded_pct: calls.length ? Math.round((100 * decoded) / calls.length) + '%' : '—',
+      first_tx: short(times[0]),
+      last_tx: short(times[times.length - 1]),
+    };
+  }),
+});
+
+dash.draw('kpi', (el) => {
+  const s = dash.data('team_summary');
+  if (s.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  if (s.status !== 'ok' || !s.data) { el.textContent = s.status === 'error' ? 'error' : '—'; return; }
+  const team = (el.dataset.where || '').split('=')[1];
+  const row = s.data.find((r) => r.team === team);
+  const v = row ? row[el.dataset.field] : null;
+  el.textContent = v === null || v === undefined ? '—' : typeof v === 'number' ? (el.dataset.field === 'fees_eth' ? v.toFixed(6) : d3.format(',')(v)) : v;
+});
+</script>
+
+<script>
+dash.draw('timeline', (el) => {
+  const s = dash.data('transactions');
+  if (!HK.status(el, s, 'transactions')) return;
+  el.replaceChildren();
+  const rows = s.data.filter((t) => t.direction === 'outgoing').map((t) => ({ team: t.team, time: new Date(t.time), fn: t.function })).sort((a, b) => a.time - b.time);
+  const series = ['Team A', 'Team B'].map((team) => {
+    const r = rows.filter((x) => x.team === team);
+    return { team, pts: r.map((x, i) => ({ time: x.time, n: i + 1, fn: x.fn })) };
+  });
+  const W = el.clientWidth || 600, H = 260, m = { t: 10, r: 16, b: 28, l: 40 };
+  const x = d3.scaleUtc().domain(d3.extent(rows, (d) => d.time)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(series, (s) => s.pts.length) || 1]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Cumulative transactions sent by Team A and Team B over time');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(d3.utcFormat('%-d %b %H:%M'))).call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r))).call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+  series.forEach((sr) => {
+    svg.append('path').datum(sr.pts).attr('fill', 'none').style('stroke', HK.teamColor(sr.team)).attr('stroke-width', 2)
+      .attr('d', d3.line().curve(d3.curveStepAfter).x((d) => x(d.time)).y((d) => y(d.n)));
+  });
+  const tip = HK.tip(el);
+  const dot = svg.append('g');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev);
+      const t = x.invert(px);
+      const lines = [HK.line(HK.bold(HK.fmtTime(t) + ' UTC'))];
+      dot.selectAll('*').remove();
+      series.forEach((sr) => {
+        const i = d3.bisector((d) => d.time).right(sr.pts, t) - 1;
+        const n = i >= 0 ? sr.pts[i].n : 0;
+        lines.push(HK.line(sr.team + ': ' + n + ' tx' + (i >= 0 ? ' (last: ' + sr.pts[i].fn + ')' : '')));
+        dot.append('circle').attr('cx', px).attr('cy', y(n)).attr('r', 3.5).style('fill', HK.teamColor(sr.team));
+      });
+      const r = el.getBoundingClientRect(); tip.show(lines, ev.clientX - r.left, ev.clientY - r.top);
+    })
+    .on('pointerleave', () => { tip.hide(); dot.selectAll('*').remove(); });
+});
+
+function hkBars(el, data, color, label) {
+  el.replaceChildren();
+  if (!data.length) { const p = document.createElement('p'); p.className = 'hk-note'; p.textContent = 'Nothing recorded.'; el.appendChild(p); return; }
+  const W = el.clientWidth || 400, bh = 22, H = data.length * bh + 8;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', label);
+  const tmp = svg.append('text').text('x');
+  const lw = Math.min(W * 0.5, d3.max(data, (d) => { tmp.text(d.name); return tmp.node().getComputedTextLength(); }) + 10);
+  tmp.remove();
+  const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d.n)]).range([0, Math.max(10, W - lw - 44)]);
+  const tip = HK.tip(el);
+  const g = svg.selectAll('g.r').data(data).join('g').attr('class', 'r').attr('transform', (d, i) => `translate(0,${i * bh + 4})`);
+  g.append('text').attr('x', lw - 8).attr('y', bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d.name).style('fill', (d) => (d.inferred ? 'var(--color-warn)' : null))
+    .each(function (d) { const t = d3.select(this); while (this.getComputedTextLength() > lw - 10 && t.text().length > 4) t.text(t.text().slice(0, -2) + '…'); });
+  g.append('rect').attr('x', lw).attr('y', 3).attr('height', bh - 8).attr('width', (d) => Math.max(1, x(d.n))).attr('rx', 2).style('fill', (d) => d.color || color);
+  g.append('text').attr('class', 'hk-val').attr('x', (d) => lw + x(d.n) + 6).attr('y', bh / 2).attr('dy', '0.35em').text((d) => d.n);
+  g.append('rect').attr('x', 0).attr('width', W).attr('height', bh).attr('fill', 'transparent')
+    .on('pointermove', (ev, d) => { const r = el.getBoundingClientRect(); tip.show([HK.line(HK.bold(d.name)), HK.line(d.n + ' ' + (d.unit || 'tx')), ...(d.note ? [HK.line(d.note)] : [])], ev.clientX - r.left, ev.clientY - r.top); })
+    .on('pointerleave', () => tip.hide());
+}
+
+dash.draw('functions', (el) => {
+  const s = dash.data('transactions');
+  if (!HK.status(el, s, 'transactions')) return;
+  const team = el.dataset.team;
+  const out = s.data.filter((t) => t.team === team && t.direction === 'outgoing');
+  const roll = d3.rollups(out, (v) => ({ n: v.length, inferred: v[0].decoding.startsWith('inferred'), note: v[0].decoding.startsWith('inferred') ? v[0].signature : v[0].signature || '' }), (t) => t.function)
+    .map(([name, o]) => ({ name, ...o })).sort((a, b) => b.n - a.n);
+  hkBars(el, roll, HK.teamColor(team), team + ' outgoing transactions by function');
+});
+
+dash.draw('events', (el) => {
+  const s = dash.data('events');
+  if (!HK.status(el, s, 'events')) return;
+  const team = el.dataset.team;
+  const roll = d3.rollups(s.data.filter((e) => e.team === team), (v) => v.length, (e) => e.event)
+    .map(([name, n]) => ({ name, n, unit: 'events', inferred: name.startsWith('event 0x') })).sort((a, b) => b.n - a.n).slice(0, 12);
+  hkBars(el, roll, HK.teamColor(team), team + ' contract events by name');
+});
+
+dash.draw('tokens', (el) => {
+  const s = dash.data('token_transfers');
+  if (!HK.status(el, s, 'token transfers')) return;
+  const roll = d3.rollups(s.data, (v) => ({ n: v.length, team: v[0].team, std: v[0].standard }), (t) => t.team + ' · ' + t.token)
+    .map(([name, o]) => ({ name: name + ' (' + o.std + ')', n: o.n, color: HK.teamColor(o.team), unit: 'transfers' })).sort((a, b) => b.n - a.n);
+  hkBars(el, roll, HK.teamColor('Team A'), 'Token transfers by token');
+});
+</script>
+
+<script>
+dash.draw('contracts', (tb) => {
+  const s = dash.data('contracts');
+  tb.replaceChildren();
+  if (s.status !== 'ok') { if (s.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 10; td.className = 'hk-err'; td.textContent = 'Could not load contracts.'; } return; }
+  s.data.filter((c) => c.team !== 'External').forEach((c) => {
+    const tr = tb.insertRow();
+    const td = (txt, cls) => { const x = tr.insertCell(); if (cls) x.className = cls; x.textContent = txt; return x; };
+    const t = tr.insertCell(); const p = document.createElement('span'); p.className = 'hk-pill ' + (c.team === 'Team A' ? 'hk-pill-a' : 'hk-pill-b'); p.textContent = c.team; t.appendChild(p);
+    td(c.name); td(c.standard); td(c.role);
+    const f = td(c.functions_decoded, 'hk-n'); f.title = c.function_list; td(c.functions_found, 'hk-n');
+    td(c.calls_from_team, 'hk-n'); td(c.events_emitted, 'hk-n'); td(c.total_supply || '', 'hk-n');
+    const a = tr.insertCell(); const l = document.createElement('a'); l.href = 'https://sepolia.arbiscan.io/address/' + c.address; l.target = '_blank'; l.rel = 'noopener'; l.textContent = c.address.slice(0, 8) + '…' + c.address.slice(-4); a.appendChild(l);
+  });
+});
+
+window.HKFeed = { team: '', q: '' };
+document.querySelectorAll('#feed-team').forEach((sel) => sel.addEventListener('change', () => { HKFeed.team = sel.value; dash.draw('feed'); dash.draw('feedcount'); }));
+document.querySelectorAll('#feed-q').forEach((inp) => inp.addEventListener('input', () => { HKFeed.q = inp.value.trim().toLowerCase(); dash.draw('feed'); dash.draw('feedcount'); }));
+function hkFeedRows() {
+  const s = dash.data('transactions');
+  if (s.status !== 'ok') return null;
+  return s.data.filter((t) => (!HKFeed.team || t.team === HKFeed.team) && (!HKFeed.q || [t.function, t.target, t.arguments, t.events, t.hash, t.signature].join(' ').toLowerCase().includes(HKFeed.q)))
+    .slice().sort((a, b) => (a.time < b.time ? 1 : -1));
+}
+const HK_LIMIT = 200;
+dash.draw('feedcount', (el) => {
+  const r = hkFeedRows();
+  el.textContent = r ? (r.length > HK_LIMIT ? `Showing latest ${HK_LIMIT} of ${r.length}` : `${r.length} transactions`) : '';
+});
+dash.draw('feed', (tb) => {
+  const r = hkFeedRows();
+  tb.replaceChildren();
+  if (!r) { if (dash.data('transactions').status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 8; td.className = 'hk-err'; td.textContent = 'Could not load transactions.'; } return; }
+  r.slice(0, HK_LIMIT).forEach((t) => {
+    const tr = tb.insertRow();
+    tr.dataset.key = encodeURIComponent(t.hash);
+    const td = (txt, cls) => { const x = tr.insertCell(); if (cls) x.className = cls; x.textContent = txt; return x; };
+    td(t.time.slice(5, 16).replace('T', ' '), 'hk-n');
+    const tc = tr.insertCell(); const p = document.createElement('span'); p.className = 'hk-pill ' + (t.team === 'Team A' ? 'hk-pill-a' : 'hk-pill-b'); p.textContent = t.team.replace('Team ', ''); tc.appendChild(p);
+    const f = td(t.function + (t.direction === 'incoming' ? ' (in)' : '')); f.title = t.signature;
+    if (t.decoding.startsWith('inferred')) f.className = 'hk-inf';
+    td(t.target); td(t.arguments || (t.signature && t.kind === 'call' && t.decoding.startsWith('inferred') ? t.signature : ''), 'hk-args'); td(t.events, 'hk-args');
+    td((+t.fee_eth).toFixed(7), 'hk-n');
+    const a = tr.insertCell(); const l = document.createElement('a'); l.href = 'https://sepolia.arbiscan.io/tx/' + t.hash; l.target = '_blank'; l.rel = 'noopener'; l.textContent = t.hash.slice(0, 10) + '…'; a.appendChild(l);
+  });
+});
+</script>
+
+<script>
+window.HKMap = { team: 'Team A', sel: null };
+const HK_ROLE_COLOR = {
+  'Lending core': 'var(--hk-c0)', 'Settlement': 'var(--hk-c0)', 'Marketplace': 'var(--hk-c0)',
+  'Cash token': '#2f9e6a', 'Fund token': '#8a63d2', 'Equity token': '#c2477a', 'NFT': '#b8860b', 'Security token': '#c2477a',
+  'Oracle / registry': '#3a8fb7', 'AI-agent identity': '#d9730d', 'AI-agent reputation': '#d9730d', 'AI-agent permissions': '#d9730d', 'Proxy': '#888',
+};
+document.querySelectorAll('.hk-tab').forEach((b) => b.addEventListener('click', () => {
+  HKMap.team = b.dataset.team; HKMap.sel = null;
+  document.querySelectorAll('.hk-tab').forEach((x) => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+  dash.draw('callmap');
+}));
+
+dash.draw('callmap', (el) => {
+  const L = dash.data('links'), N = dash.data('nodes');
+  if (!HK.status(el, L, 'contract links') || !HK.status(el, N, 'contracts')) return;
+  el.replaceChildren();
+  const team = HKMap.team, wallet = team + ' wallet';
+  const links = L.data.filter((l) => l.team === team);
+  const info = new Map(N.data.filter((n) => n.team === team).map((n) => [n.node, n]));
+  const drawn = links.filter((l) => l.kind !== 'deploys');
+  const names = new Set([wallet, ...links.map((l) => l.source), ...links.map((l) => l.target)]);
+  info.forEach((_, k) => names.add(k));
+  // longest-path layering from the wallet
+  const depth = new Map([...names].map((n) => [n, n === wallet ? 0 : 1]));
+  for (let i = 0; i < 6; i++) drawn.forEach((l) => { if (l.source !== l.target) depth.set(l.target, Math.max(depth.get(l.target), Math.min(3, depth.get(l.source) + 1))); });
+  depth.set(wallet, 0);
+  const called = new Set(drawn.map((l) => l.target));
+  const inDeg = d3.rollup(drawn, (v) => d3.sum(v, (l) => +l.count), (l) => l.target);
+  const cols = d3.groups([...names], (n) => depth.get(n)).sort((a, b) => a[0] - b[0]);
+  cols.forEach(([, arr]) => arr.sort((a, b) => (called.has(b) - called.has(a)) || ((inDeg.get(b) || 0) - (inDeg.get(a) || 0)) || a.localeCompare(b)));
+  const W = el.clientWidth || 800, ncol = cols.length;
+  const nodeW = Math.max(120, Math.min(240, (W - 40 * (ncol - 1)) / ncol)), nodeH = 42, gapY = 12;
+  const colX = (i) => (ncol === 1 ? 0 : i * (W - nodeW) / (ncol - 1));
+  const H = d3.max(cols, ([, arr]) => arr.length) * (nodeH + gapY) + 10;
+  const pos = new Map();
+  cols.forEach(([d, arr], ci) => { const top = (H - arr.length * (nodeH + gapY)) / 2; arr.forEach((n, i) => pos.set(n, { x: colX(ci), y: top + i * (nodeH + gapY) })); });
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', team + ' call map: which contracts the wallet calls and which contracts those calls trigger');
+  const defs = svg.append('defs');
+  defs.append('marker').attr('id', 'hk-arrow').attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5).attr('markerUnits', 'userSpaceOnUse').attr('markerWidth', 9).attr('markerHeight', 9).attr('orient', 'auto-start-reverse')
+    .append('path').attr('d', 'M0,0L10,5L0,10z').style('fill', 'var(--color-fg-muted)');
+  const wScale = d3.scaleSqrt().domain([1, d3.max(drawn, (l) => +l.count) || 1]).range([1.5, 7]);
+  const edgePath = (l) => {
+    const a = pos.get(l.source), b = pos.get(l.target);
+    if (!a || !b) return null;
+    const x1 = a.x + nodeW, y1 = a.y + nodeH / 2, x2 = b.x - 2, y2 = b.y + nodeH / 2;
+    if (x2 <= x1) { const xa = a.x + nodeW / 2; return `M${xa},${a.y + nodeH}C${xa},${b.y + nodeH / 2} ${b.x - 30},${y2} ${b.x - 2},${y2}`; }
+    const mx = (x1 + x2) / 2; return `M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+  };
+  const cls = (k) => (k === 'triggers' ? 'hk-e-triggers' : k === 'delegates to' ? 'hk-e-delegates' : 'hk-e-calls');
+  const ep = svg.append('g').selectAll('path').data(drawn.filter((l) => pos.get(l.source) && pos.get(l.target))).join('path')
+    .attr('class', (l) => cls(l.kind)).attr('d', edgePath).attr('marker-end', 'url(#hk-arrow)').style('stroke-width', (l) => wScale(+l.count));
+  const color = (n) => (n === wallet ? HK.teamColor(team) : HK_ROLE_COLOR[(info.get(n) || {}).role] || 'var(--color-fg-muted)');
+  const g = svg.append('g').selectAll('g').data([...names]).join('g').attr('class', 'hk-node').attr('transform', (n) => `translate(${pos.get(n).x},${pos.get(n).y})`);
+  g.append('rect').attr('width', nodeW).attr('height', nodeH).attr('rx', 8)
+    .style('fill', 'var(--color-panel)').style('stroke', color)
+    .style('stroke-dasharray', (n) => (n === wallet || called.has(n) ? null : '4 3'));
+  g.append('rect').attr('width', 5).attr('height', nodeH).attr('rx', 2).style('fill', color);
+  const fit = function (maxW) { const t = d3.select(this); while (this.getComputedTextLength() > maxW && t.text().length > 4) t.text(t.text().slice(0, -2) + '…'); };
+  g.append('text').attr('x', 12).attr('y', 17).text((n) => n).each(function () { fit.call(this, nodeW - 18); });
+  g.append('text').attr('class', 'hk-sub2').attr('x', 12).attr('y', 32).text((n) => {
+    if (n === wallet) return 'externally owned account';
+    const i = info.get(n); const v = i && +i.versions > 1 ? ' · ' + i.versions + ' versions' : '';
+    return ((i && i.role) || 'external') + v;
+  }).each(function () { fit.call(this, nodeW - 18); });
+
+  const detail = document.createElement('div'); detail.className = 'hk-detail'; el.appendChild(detail);
+  const show = (n) => {
+    const i = info.get(n);
+    const h = document.createElement('h4'); h.textContent = n;
+    const p = document.createElement('p');
+    p.textContent = n === wallet ? 'The team\'s wallet. Every transaction in this tracker starts here.' : i ? i.description : 'A contract or account outside the team\'s own deployments.';
+    const parts = [h, p];
+    if (i) { const m = document.createElement('p'); m.className = 'hk-tag'; m.textContent = i.role + ' · ' + i.versions + (+i.versions > 1 ? ' versions deployed' : ' deployment') + ' · ' + d3.format(',')(+i.events) + ' events emitted · latest ' + i.latest; parts.push(m); }
+    const ul = document.createElement('ul');
+    links.filter((l) => (l.source === n || l.target === n) && l.kind !== 'deploys').sort((a, b) => b.count - a.count).forEach((l) => {
+      const li = document.createElement('li');
+      const verb = l.kind === 'calls' ? 'calls' : l.kind === 'triggers' ? 'moves tokens in / calls' : l.kind === 'delegates to' ? 'forwards to' : l.kind;
+      li.textContent = (l.source === n ? '→ ' + verb + ' ' + l.target : '← ' + l.source + ' ' + verb + ' it') + ' (' + l.count + ' tx): ' + l.detail;
+      ul.appendChild(li);
+    });
+    if (ul.children.length) parts.push(ul); else if (n !== wallet) { const q = document.createElement('p'); q.textContent = 'Deployed, but the wallet has not called it yet.'; parts.push(q); }
+    detail.replaceChildren(...parts);
+  };
+  const focus = (n) => {
+    const near = new Set([n]); drawn.forEach((l) => { if (l.source === n) near.add(l.target); if (l.target === n) near.add(l.source); });
+    g.classed('hk-dim', (m) => n && !near.has(m)).classed('hk-sel', (m) => m === n);
+    ep.classed('hk-dim', (l) => n && l.source !== n && l.target !== n);
+  };
+  g.on('pointerenter', (ev, n) => { focus(n); show(n); })
+   .on('pointerleave', () => { focus(HKMap.sel); show(HKMap.sel || wallet); })
+   .on('click', (ev, n) => { HKMap.sel = HKMap.sel === n ? null : n; focus(HKMap.sel); show(HKMap.sel || wallet); });
+  focus(HKMap.sel); show(HKMap.sel || wallet);
+});
+
+dash.draw('roles', (el) => {
+  const N = dash.data('nodes');
+  if (!HK.status(el, N, 'contracts')) return;
+  el.replaceChildren();
+  const order = ['Lending core', 'Settlement', 'Marketplace', 'Oracle / registry', 'Cash token', 'Fund token', 'Equity token', 'Security token', 'NFT', 'AI-agent identity', 'AI-agent reputation', 'AI-agent permissions', 'Proxy'];
+  N.data.filter((n) => n.team === el.dataset.team && n.role !== 'Proxy')
+    .sort((a, b) => ((order.indexOf(a.role) + 99) % 99) - ((order.indexOf(b.role) + 99) % 99) || a.node.localeCompare(b.node))
+    .forEach((n) => {
+      const d = document.createElement('div'); d.className = 'hk-role';
+      const b = document.createElement('b'); b.textContent = n.node;
+      const t = document.createElement('span'); t.className = 'hk-tag';
+      t.textContent = n.role + (+n.versions > 1 ? ' · deployed ' + n.versions + ' times' : '');
+      const p = document.createElement('span'); p.textContent = n.description;
+      d.append(b, t, p); el.appendChild(d);
+    });
+});
+</script>
