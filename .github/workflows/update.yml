@@ -1,0 +1,47 @@
+name: Update tracker
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # about every 10 minutes (GitHub may delay scheduled runs)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "template/**", ".github/workflows/update.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tracker
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch, decode and build
+        env:
+          ESKEY: ${{ secrets.ETHERSCAN_API_KEY }}
+        run: scripts/update.sh
+      - name: Publish if the data or page changed
+        run: |
+          cat work/out/*.csv template/* scripts/*.py | sha256sum | cut -d' ' -f1 > work/data.sha
+          if [ -f data.sha ] && cmp -s work/data.sha data.sha; then
+            echo "No new on-chain activity; nothing to publish."
+            exit 0
+          fi
+          cp work/data.sha data.sha
+          cp site/index.html index.html
+          git config user.name "tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data.sha
+          git commit -m "Refresh tracker data"
+          git pull --rebase origin main
+          git push

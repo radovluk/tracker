@@ -11,7 +11,7 @@ Live dashboard of Team A and Team B activity on Arbitrum Sepolia: decoded transa
 1. pulls every transaction, internal transaction and token transfer for both wallets from the Etherscan v2 API (`scripts/fetch.py`),
 2. reads each touched contract's bytecode and event logs and decodes calls and events against public signature databases (`scripts/decode.py`),
 3. writes the tables (`scripts/build.py`) and builds a single static page from `template/` (`scripts/build_site.py`),
-4. deploys it to GitHub Pages.
+4. commits the new `index.html` to `main` when the on-chain data changed, and GitHub Pages serves it.
 
 The Etherscan key lives in the repository secret `ETHERSCAN_API_KEY` and never reaches the page.
 
