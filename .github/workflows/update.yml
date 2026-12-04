@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: update-tracker
@@ -45,3 +46,7 @@ jobs:
           git commit -m "Refresh tracker data"
           git pull --rebase origin main
           git push
+          # Commits pushed with the workflow token don't start a Pages build on their own, so request one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
