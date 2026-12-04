@@ -6,18 +6,18 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/**", "template/**", ".github/workflows/update.yml"]
 
 permissions:
-  contents: write
+  contents: read
   pages: write
+  id-token: write
 
 concurrency:
-  group: update-tracker
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -31,22 +31,16 @@ jobs:
         env:
           ESKEY: ${{ secrets.ETHERSCAN_API_KEY }}
         run: scripts/update.sh
-      - name: Publish if the data or page changed
-        run: |
-          cat work/out/*.csv template/* scripts/*.py | sha256sum | cut -d' ' -f1 > work/data.sha
-          if [ -f data.sha ] && cmp -s work/data.sha data.sha; then
-            echo "No new on-chain activity; nothing to publish."
-            exit 0
-          fi
-          cp work/data.sha data.sha
-          cp site/index.html index.html
-          git config user.name "tracker-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html data.sha
-          git commit -m "Refresh tracker data"
-          git pull --rebase origin main
-          git push
-          # Commits pushed with the workflow token don't start a Pages build on their own, so request one.
-          gh api -X POST "repos/${{ github.repository }}/pages/builds"
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
